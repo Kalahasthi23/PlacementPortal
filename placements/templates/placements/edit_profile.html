@@ -1,0 +1,16 @@
+{% extends 'placements/base.html' %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="profile-card">
+    <span class="auth-icon">{% if user.is_company %}🏢{% else %}🎓{% endif %}</span>
+    <h2 class="text-center">{% if user.is_company %}Edit Company Profile{% else %}Edit Your Profile{% endif %}</h2>
+    <p class="auth-subtitle text-center">Keep your details up to date so {% if user.is_company %}students see accurate information about you{% else %}companies see the right information about you{% endif %}.</p>
+    <form method="post" enctype="multipart/form-data" class="styled-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

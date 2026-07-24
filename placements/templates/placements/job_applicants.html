@@ -1,0 +1,37 @@
+{% extends 'placements/base.html' %}
+{% block title %}Applicants - {{ job.title }}{% endblock %}
+{% block content %}
+<h2 class="mb-4">Applicants for {{ job.title }}</h2>
+{% if applications %}
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Student</th><th>Branch</th><th>CGPA</th><th>Resume</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student.user.get_full_name|default:app.student.user.username }}</td>
+            <td>{{ app.student.branch }}</td>
+            <td>{{ app.student.cgpa }}</td>
+            <td>
+                {% if app.student.resume %}<a href="{{ app.student.resume.url }}" target="_blank">View</a>{% else %}—{% endif %}
+            </td>
+            <td>
+                <form method="post" action="{% url 'update_application_status' app.pk %}" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <select name="status" class="form-select form-select-sm">
+                        {% for value, label in app.Status.choices %}
+                        <option value="{{ value }}" {% if app.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No applicants yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'placements/base.html' %}
+{% block title %}Jobs - Placement Portal{% endblock %}
+{% block content %}
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4 text-center">
+    <div class="col">
+        <div class="card stat-card h-100" style="--stat-accent:#4f46e5;">
+            <div class="card-body">
+                <h3>{{ stats.active_jobs }}</h3>
+                <p class="mb-0 text-muted">Active Jobs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card stat-card h-100" style="--stat-accent:#0d9488;">
+            <div class="card-body">
+                <h3>{{ stats.companies }}</h3>
+                <p class="mb-0 text-muted">Companies</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card stat-card h-100" style="--stat-accent:#f59e0b;">
+            <div class="card-body">
+                <h3>{{ stats.students }}</h3>
+                <p class="mb-0 text-muted">Students</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by title, description, or company">
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="location" value="{{ location }}" class="form-control" placeholder="Location">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+<h2 class="mb-4">Open Positions</h2>
+{% if filtered_for_student %}
+    <p class="text-muted">Showing jobs you're eligible for based on your branch and CGPA.</p>
+{% endif %}
+{% if jobs %}
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for job in jobs %}
+        <div class="col">
+            <div class="card job-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ job.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ job.company.company_name }} &middot; {{ job.location }}</h6>
+                    <p class="card-text">{{ job.description|truncatewords:25 }}</p>
+                    <p class="mb-1"><strong>Package:</strong> {{ job.package }} LPA</p>
+                    <p class="mb-1"><strong>Min CGPA:</strong> {{ job.min_cgpa }}</p>
+                    <p class="mb-1"><strong>Deadline:</strong> {{ job.deadline }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'job_detail' job.pk %}" class="btn btn-primary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    {% if filtered_for_student %}
+        <p class="text-muted">No open positions match your branch and CGPA right now. Check back soon.</p>
+    {% else %}
+        <p class="text-muted">No open positions right now. Check back soon.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

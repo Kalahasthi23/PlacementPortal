@@ -1,0 +1,42 @@
+{% extends 'placements/base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Welcome, {{ profile.user.first_name|default:profile.user.username }}</h2>
+    <a href="{% url 'edit_student_profile' %}" class="btn btn-outline-secondary btn-sm">Edit Profile</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Profile</h5>
+        <p class="mb-1"><strong>Branch:</strong> {{ profile.branch }}</p>
+        <p class="mb-1"><strong>Graduation Year:</strong> {{ profile.graduation_year }}</p>
+        <p class="mb-1"><strong>CGPA:</strong> {{ profile.cgpa }}</p>
+        <p class="mb-1"><strong>Skills:</strong> {{ profile.skills|default:"—" }}</p>
+        <p class="mb-1"><strong>Resume:</strong>
+            {% if profile.resume %}<a href="{{ profile.resume.url }}" target="_blank">View</a>{% else %}Not uploaded{% endif %}
+        </p>
+    </div>
+</div>
+
+<h4 class="mb-3">My Applications</h4>
+{% if applications %}
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Job</th><th>Company</th><th>Status</th><th>Applied On</th></tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td><a href="{% url 'job_detail' app.job.pk %}">{{ app.job.title }}</a></td>
+            <td>{{ app.job.company.company_name }}</td>
+            <td><span class="status-badge status-{{ app.status|lower }}">{{ app.get_status_display }}</span></td>
+            <td>{{ app.applied_at|date:"d M Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">You haven't applied to any jobs yet.</p>
+{% endif %}
+{% endblock %}

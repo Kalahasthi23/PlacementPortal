@@ -1,0 +1,40 @@
+{% extends 'placements/base.html' %}
+{% block title %}Placement Officer Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Placement Officer Dashboard</h2>
+
+<h4>All Jobs</h4>
+<table class="table table-bordered mb-5">
+    <thead>
+        <tr><th>Title</th><th>Company</th><th>Package</th><th>Deadline</th><th>Active</th></tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td><a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a></td>
+            <td>{{ job.company.company_name }}</td>
+            <td>{{ job.package }} LPA</td>
+            <td>{{ job.deadline }}</td>
+            <td>{% if job.is_active %}Yes{% else %}No{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>All Applications</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Student</th><th>Job</th><th>Company</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student }}</td>
+            <td>{{ app.job.title }}</td>
+            <td>{{ app.job.company.company_name }}</td>
+            <td><span class="status-badge status-{{ app.status|lower }}">{{ app.get_status_display }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

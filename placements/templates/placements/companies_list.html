@@ -1,0 +1,28 @@
+{% extends 'placements/base.html' %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<h2 class="mb-4">Companies</h2>
+{% if companies %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for company in companies %}
+        <div class="col">
+            <div class="card company-card h-100">
+                <div class="card-body">
+                    {% if company.logo %}
+                        <img src="{{ company.logo.url }}" alt="{{ company.company_name }}" class="mb-2" style="max-height: 60px;">
+                    {% endif %}
+                    <h5 class="card-title">{{ company.company_name }}</h5>
+                    <p class="card-text">{{ company.description|truncatewords:20|default:"No description provided." }}</p>
+                    <p class="text-muted mb-0">{{ company.jobs.count }} job(s) posted</p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'company_detail' company.pk %}" class="btn btn-sm btn-primary">View Profile</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted">No companies have registered yet.</p>
+{% endif %}
+{% endblock %}

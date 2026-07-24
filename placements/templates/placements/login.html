@@ -1,0 +1,17 @@
+{% extends 'placements/base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <span class="auth-icon">🔐</span>
+        <h2>Welcome back</h2>
+        <p class="auth-subtitle">Log in to continue to your dashboard.</p>
+        <form method="post" class="styled-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="{% url 'signup_choice' %}">Sign up</a></p>
+    </div>
+</div>
+{% endblock %}

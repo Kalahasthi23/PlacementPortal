@@ -1,0 +1,37 @@
+{% extends 'placements/base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h2 class="mb-4">About Placement Portal</h2>
+<p>
+    Placement Portal connects students with companies for campus placements. Students can browse
+    and apply to jobs that match their branch and CGPA, track application status, and manage their
+    resume and profile. Companies can post openings, browse applicants, and update application status.
+    Placement Officers get a bird's-eye view of all jobs and applications.
+</p>
+<div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">For Students</h5>
+                <p class="card-text">Sign up, complete your profile, and apply to jobs you're eligible for based on branch and CGPA.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">For Companies</h5>
+                <p class="card-text">Post job openings, set eligibility criteria, and review applicants with resumes attached.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">For Placement Officers</h5>
+                <p class="card-text">Oversee all job postings and applications across companies in one dashboard.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

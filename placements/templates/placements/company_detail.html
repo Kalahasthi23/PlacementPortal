@@ -1,0 +1,37 @@
+{% extends 'placements/base.html' %}
+{% block title %}{{ company.company_name }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-3">
+    {% if company.logo %}
+        <img src="{{ company.logo.url }}" alt="{{ company.company_name }}" style="max-height: 70px;">
+    {% endif %}
+    <div>
+        <h2 class="mb-0">{{ company.company_name }}</h2>
+        {% if company.website %}<a href="{{ company.website }}" target="_blank">{{ company.website }}</a>{% endif %}
+    </div>
+</div>
+<p>{{ company.description|default:"No description provided."|linebreaks }}</p>
+
+<h4 class="mt-4 mb-3">Open Positions at {{ company.company_name }}</h4>
+{% if jobs %}
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for job in jobs %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ job.title }}</h5>
+                <p class="card-text">{{ job.description|truncatewords:20 }}</p>
+                <p class="mb-1"><strong>Package:</strong> {{ job.package }} LPA</p>
+                <p class="mb-1"><strong>Deadline:</strong> {{ job.deadline }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'job_detail' job.pk %}" class="btn btn-sm btn-primary">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No open positions right now.</p>
+{% endif %}
+{% endblock %}
